@@ -14,6 +14,9 @@ Replace the default IDE loading bars with animated Task Force 141 operators, ico
 ### Operators, Weapons & HUD Themes
 ![COD MW4 Operators, Weapons and HUD Themes](docs/demo-loadouts.gif)
 
+### COD MW4 Pet Tool Window (Capt. Soap MacTavish & Companions)
+![COD MW4 Pet Tool Window](docs/demo-pet-window.gif)
+
 ---
 
 ## Features
