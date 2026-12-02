@@ -21,6 +21,10 @@
                 displayName="COD MW4 Progress Bar"/>
         <postStartupActivity
                 implementation="com.codmw4.progressbar.Mw4ProgressBarStartupActivity"/>
+        <toolWindow
+                id="COD MW4 Pet"
+                anchor="bottom"
+                factoryClass="com.codmw4.progressbar.pet.Mw4PetToolWindowFactory"/>
     </extensions>
 
     <applicationListeners>
