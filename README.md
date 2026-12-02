@@ -6,6 +6,16 @@ Replace the default IDE loading bars with animated Task Force 141 operators, ico
 
 ---
 
+## Live Demo
+
+### Rider UI Locations (Status Bar, Background Tasks & Modal Dialogs)
+![COD MW4 Progress Bar in Rider UI Locations](docs/demo-places.gif)
+
+### Operators, Weapons & HUD Themes
+![COD MW4 Operators, Weapons and HUD Themes](docs/demo-loadouts.gif)
+
+---
+
 ## Features
 
 - **Task Force 141 Operators**
