@@ -19,6 +19,7 @@ class Mw4ProgressBarConfigurable : Configurable {
 
     private var operatorCombo: ComboBox<OperatorType>? = null
     private var weaponCombo: ComboBox<WeaponType>? = null
+    private var companionCombo: ComboBox<CompanionType>? = null
     private var themeCombo: ComboBox<HudTheme>? = null
     private var heightSpinner: JSpinner? = null
     private var muzzleFlashCheck: JCheckBox? = null
@@ -38,6 +39,7 @@ class Mw4ProgressBarConfigurable : Configurable {
 
         val opCombo = ComboBox(OperatorType.values()).apply { selectedItem = settings.operator }
         val wpnCombo = ComboBox(WeaponType.values()).apply { selectedItem = settings.weapon }
+        val petCombo = ComboBox(CompanionType.values()).apply { selectedItem = settings.companion }
         val thmCombo = ComboBox(HudTheme.values()).apply { selectedItem = settings.hudTheme }
         val hSpinner = JSpinner(SpinnerNumberModel(settings.barHeight, 16, 36, 1))
 
@@ -63,6 +65,7 @@ class Mw4ProgressBarConfigurable : Configurable {
 
         operatorCombo = opCombo
         weaponCombo = wpnCombo
+        companionCombo = petCombo
         themeCombo = thmCombo
         heightSpinner = hSpinner
         muzzleFlashCheck = muzzleCheck
@@ -87,6 +90,7 @@ class Mw4ProgressBarConfigurable : Configurable {
             .addComponent(TitledSeparator("Task Force 141 Loadout"))
             .addLabeledComponent("Operator:", opCombo)
             .addLabeledComponent("Weapon:", wpnCombo)
+            .addLabeledComponent("Companion / Pet:", petCombo)
             .addLabeledComponent("HUD Theme:", thmCombo)
             .addLabeledComponent("Bar Height (px):", hSpinner)
             .addComponent(TitledSeparator("Combat Effects"))
@@ -105,6 +109,7 @@ class Mw4ProgressBarConfigurable : Configurable {
         val s = Mw4ProgressBarSettings.instance.state
         return operatorCombo?.selectedItem != s.operator ||
             weaponCombo?.selectedItem != s.weapon ||
+            companionCombo?.selectedItem != s.companion ||
             themeCombo?.selectedItem != s.hudTheme ||
             (heightSpinner?.value as? Int) != s.barHeight ||
             muzzleFlashCheck?.isSelected != s.showMuzzleFlashAndTracers ||
@@ -117,6 +122,7 @@ class Mw4ProgressBarConfigurable : Configurable {
         val s = Mw4ProgressBarSettings.instance.state
         s.operator = operatorCombo?.selectedItem as? OperatorType ?: s.operator
         s.weapon = weaponCombo?.selectedItem as? WeaponType ?: s.weapon
+        s.companion = companionCombo?.selectedItem as? CompanionType ?: s.companion
         s.hudTheme = themeCombo?.selectedItem as? HudTheme ?: s.hudTheme
         s.barHeight = heightSpinner?.value as? Int ?: s.barHeight
         s.showMuzzleFlashAndTracers = muzzleFlashCheck?.isSelected ?: s.showMuzzleFlashAndTracers
@@ -133,6 +139,7 @@ class Mw4ProgressBarConfigurable : Configurable {
         val s = Mw4ProgressBarSettings.instance.state
         operatorCombo?.selectedItem = s.operator
         weaponCombo?.selectedItem = s.weapon
+        companionCombo?.selectedItem = s.companion
         themeCombo?.selectedItem = s.hudTheme
         heightSpinner?.value = s.barHeight
         muzzleFlashCheck?.isSelected = s.showMuzzleFlashAndTracers

@@ -113,8 +113,19 @@ open class Mw4ProgressBarUiImpl : BasicProgressBarUI() {
                 Mw4SpriteRenderer.drawHitmarker(g2, targetX, centerY, hitmarkerAlpha, theme)
             }
 
-            // Operator + Weapon at progress head
-            val operatorX = (x + amountFull).coerceIn(x + 12, x + barRectWidth - 26)
+            // Operator + Companion + Weapon at progress head
+            val minOpX = if (settings.companion.name == "NONE") x + 12 else x + 28
+            val operatorX = (x + amountFull).coerceIn(minOpX, x + barRectWidth - 26)
+            Mw4SpriteRenderer.drawCompanion(
+                g2,
+                operatorX,
+                centerY + 1,
+                barRectHeight,
+                settings.companion,
+                theme,
+                stepPhase,
+                facingRight = true
+            )
             val muzzleX = Mw4SpriteRenderer.drawOperatorAndWeapon(
                 g2,
                 operatorX,
@@ -218,6 +229,16 @@ open class Mw4ProgressBarUiImpl : BasicProgressBarUI() {
             g2.fillRoundRect(glowX, y + 2, pulseWidth, barRectHeight - 4, 4, 4)
 
             val facingRight = indeterminateDir > 0
+            Mw4SpriteRenderer.drawCompanion(
+                g2,
+                indeterminatePos.toInt(),
+                centerY + 1,
+                barRectHeight,
+                settings.companion,
+                theme,
+                stepPhase,
+                facingRight = facingRight
+            )
             val muzzleX = Mw4SpriteRenderer.drawOperatorAndWeapon(
                 g2,
                 indeterminatePos.toInt(),

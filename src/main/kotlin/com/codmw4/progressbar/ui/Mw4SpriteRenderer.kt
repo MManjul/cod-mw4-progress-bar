@@ -1,5 +1,6 @@
 package com.codmw4.progressbar.ui
 
+import com.codmw4.progressbar.settings.CompanionType
 import com.codmw4.progressbar.settings.HudTheme
 import com.codmw4.progressbar.settings.OperatorType
 import com.codmw4.progressbar.settings.WeaponType
@@ -326,5 +327,99 @@ object Mw4SpriteRenderer {
     fun computePulse(timeMs: Long, periodMs: Long): Float {
         val phase = (timeMs % periodMs).toDouble() / periodMs.toDouble()
         return abs(sin(phase * Math.PI)).toFloat()
+    }
+
+    /**
+     * Draws the selected tactical companion/pet trailing behind the operator.
+     */
+    fun drawCompanion(
+        g: Graphics2D,
+        operatorX: Int,
+        baseY: Int,
+        height: Int,
+        companion: CompanionType,
+        theme: HudTheme,
+        stepPhase: Double,
+        facingRight: Boolean = true
+    ) {
+        if (companion == CompanionType.NONE) return
+        val oldTransform = g.transform
+        val scale = (height / 22.0).coerceIn(0.75, 1.6)
+        val dir = if (facingRight) 1 else -1
+        val cx = operatorX - dir * (16 * scale).toInt()
+
+        g.translate(cx.toDouble(), baseY.toDouble())
+        if (!facingRight) {
+            g.scale(-scale, scale)
+        } else {
+            g.scale(scale, scale)
+        }
+
+        when (companion) {
+            CompanionType.RILEY -> {
+                val legSwing = (sin(stepPhase * 1.4) * 2.0).toInt()
+                val tailWag = (sin(stepPhase * 2.0) * 1.5).toInt()
+                // Tail
+                g.color = Color(0x6E, 0x4A, 0x2B)
+                g.fillRect(-9, -1 + tailWag, 3, 2)
+                // Legs
+                g.color = Color(0x8C, 0x62, 0x39)
+                g.fillRect(-6 - legSwing, 4, 2, 5)
+                g.fillRect(-1 + legSwing, 4, 2, 5)
+                // Body (German Shepherd tan/brown)
+                g.color = Color(0xA6, 0x76, 0x46)
+                g.fillRoundRect(-7, 0, 9, 5, 2, 2)
+                // Tactical K9 harness
+                g.color = Color(0x2B, 0x30, 0x36)
+                g.fillRect(-4, 0, 4, 4)
+                // Head & snout
+                g.color = Color(0xA6, 0x76, 0x46)
+                g.fillRoundRect(0, -4, 5, 5, 2, 2)
+                g.fillRect(4, -2, 3, 2)
+                // Pointed ears & dark muzzle
+                g.color = Color(0x3B, 0x28, 0x18)
+                g.fillRect(1, -6, 2, 2)
+                g.fillRect(6, -2, 1, 1)
+                g.color = Color(0x1E, 0x1E, 0x1E)
+                g.fillRect(3, -3, 1, 1)
+            }
+            CompanionType.UAV_DRONE -> {
+                val bob = (sin(stepPhase * 1.2) * 2.0).toInt()
+                val rotorW = if (((stepPhase * 3).toInt() % 2) == 0) 6 else 3
+                // Rotors
+                g.color = Color(0x9A, 0xA4, 0xAE)
+                g.fillRect(-5 - rotorW / 2, -8 + bob, rotorW, 1)
+                g.fillRect(3 - rotorW / 2, -8 + bob, rotorW, 1)
+                // Struts
+                g.color = GUN_DARK
+                g.fillRect(-5, -7 + bob, 1, 2)
+                g.fillRect(3, -7 + bob, 1, 2)
+                // Drone body
+                g.color = GUN_METAL
+                g.fillRoundRect(-6, -5 + bob, 11, 4, 2, 2)
+                // Glowing sensor eye
+                g.color = theme.primary
+                g.fillRect(2, -4 + bob, 2, 2)
+            }
+            CompanionType.RC_XD -> {
+                // Antenna
+                g.color = Color(0x88, 0x90, 0x96)
+                g.fillRect(-4, -3, 1, 5)
+                // Blinking LED
+                val ledOn = ((stepPhase * 2).toInt() % 2) == 0
+                g.color = if (ledOn) Color(0xFF, 0x3B, 0x30) else Color(0x66, 0x18, 0x18)
+                g.fillRect(-4, -4, 2, 2)
+                // Chassis
+                g.color = Color(0x38, 0x42, 0x36)
+                g.fillRoundRect(-6, 2, 11, 4, 2, 2)
+                // Wheels
+                g.color = Color(0x15, 0x17, 0x19)
+                g.fillOval(-6, 5, 4, 4)
+                g.fillOval(1, 5, 4, 4)
+            }
+            CompanionType.NONE -> Unit
+        }
+
+        g.transform = oldTransform
     }
 }

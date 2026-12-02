@@ -28,6 +28,11 @@ Replace the default IDE loading bars with animated Task Force 141 operators, ico
   - **AK-47**
   - **MP5 SMG**
   - **Intervention Sniper**
+- **Tactical Companions / Pets** (trailing behind your operator)
+  - **Riley (Tactical K9)** — German Shepherd with tactical harness & wagging tail
+  - **Mini UAV Drone** — hovering quad-rotor drone with glowing sensor eye
+  - **RC-XD Recon Car** — rolling recon car with blinking LED & antenna
+  - **None** — solo operator mode
 - **HUD Themes**
   - **NVG Tactical Green**
   - **MW4 Amber Gold**

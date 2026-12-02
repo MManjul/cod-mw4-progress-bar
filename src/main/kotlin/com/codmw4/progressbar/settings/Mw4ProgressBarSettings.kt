@@ -28,6 +28,15 @@ enum class WeaponType(
     override fun toString(): String = displayName
 }
 
+enum class CompanionType(val displayName: String) {
+    RILEY("Riley (Tactical K9)"),
+    UAV_DRONE("Mini UAV Drone"),
+    RC_XD("RC-XD Recon Car"),
+    NONE("None");
+
+    override fun toString(): String = displayName
+}
+
 enum class HudTheme(
     val displayName: String,
     val primary: Color,
@@ -73,6 +82,7 @@ class Mw4ProgressBarSettings : PersistentStateComponent<Mw4ProgressBarSettings.S
     data class State(
         var operator: OperatorType = OperatorType.GHOST,
         var weapon: WeaponType = WeaponType.M4A1,
+        var companion: CompanionType = CompanionType.RILEY,
         var hudTheme: HudTheme = HudTheme.NVG_GREEN,
         var showMuzzleFlashAndTracers: Boolean = true,
         var showShellCasings: Boolean = true,
