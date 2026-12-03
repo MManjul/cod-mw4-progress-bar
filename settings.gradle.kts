@@ -1,1 +1,1 @@
-rootProject.name = "cod-mw4-progress-bar"
+rootProject.name = "cr7-progress-bar"

@@ -4,8 +4,8 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.5.0"
 }
 
-group = "com.codmw4.progressbar"
-version = "1.2.0"
+group = "com.cr7.progressbar"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -28,7 +28,7 @@ intellijPlatform {
     instrumentCode = false
     buildSearchableOptions = false
     pluginConfiguration {
-        name = "COD MW4 Progress Bar"
+        name = "CR7 Progress Bar"
         version = project.version.toString()
         ideaVersion {
             sinceBuild = "242"

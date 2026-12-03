@@ -1,28 +1,28 @@
-package com.codmw4.progressbar
+package com.cr7.progressbar
 
-import com.codmw4.progressbar.ui.Mw4ProgressBarUi
+import com.cr7.progressbar.ui.Cr7ProgressBarUi
 import com.intellij.ide.ui.LafManager
 import com.intellij.ide.ui.LafManagerListener
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
 import javax.swing.UIManager
 
-class Mw4ProgressBarLafListener : LafManagerListener {
+class Cr7ProgressBarLafListener : LafManagerListener {
     override fun lookAndFeelChanged(source: LafManager) {
         registerProgressBarUi()
     }
 
     companion object {
         fun registerProgressBarUi() {
-            val uiClassName = Mw4ProgressBarUi::class.java.name
+            val uiClassName = Cr7ProgressBarUi::class.java.name
             UIManager.put("ProgressBarUI", uiClassName)
-            UIManager.getDefaults()[uiClassName] = Mw4ProgressBarUi::class.java
+            UIManager.getDefaults()[uiClassName] = Cr7ProgressBarUi::class.java
         }
     }
 }
 
-class Mw4ProgressBarStartupActivity : ProjectActivity {
+class Cr7ProgressBarStartupActivity : ProjectActivity {
     override suspend fun execute(project: Project) {
-        Mw4ProgressBarLafListener.registerProgressBarUi()
+        Cr7ProgressBarLafListener.registerProgressBarUi()
     }
 }

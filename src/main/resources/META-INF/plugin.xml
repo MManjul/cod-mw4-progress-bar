@@ -1,35 +1,34 @@
 <idea-plugin>
-    <id>com.codmw4.progressbar</id>
-    <name>COD MW4 Progress Bar</name>
-    <vendor email="support@codmw4progressbar.dev" url="https://github.com/codmw4-progressbar">Task Force 141 Dev</vendor>
+    <id>com.cr7.progressbar</id>
+    <name>CR7 Progress Bar</name>
+    <vendor email="support@cr7progressbar.dev" url="https://github.com/MManjul/cod-mw4-progress-bar">CR7 Dev</vendor>
 
     <description><![CDATA[
-        Call of Duty: Modern Warfare 4 themed tactical progress bar for JetBrains Rider and IntelliJ-based IDEs.<br/>
-        Features animated Task Force 141 operators (Price, Ghost, Soap, Gaz), iconic weapons (M4A1, AK-47, MP5, Intervention),
-        muzzle flashes, flying tracer bullets, ejecting brass shell casings, and hitmarker effects.
+        Cristiano Ronaldo (CR7) White &amp; Red themed progress bar and Pitch Pet Tool Window for JetBrains Rider and IntelliJ-based IDEs.<br/>
+        Features animated dribbling sprints, a "SIUUU!" celebration at 85%–100% with stadium shockwaves, and an interactive CR7 Pitch Tool Window.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <applicationService
-                serviceImplementation="com.codmw4.progressbar.settings.Mw4ProgressBarSettings"/>
+                serviceImplementation="com.cr7.progressbar.settings.Cr7ProgressBarSettings"/>
         <applicationConfigurable
                 parentId="tools"
-                instance="com.codmw4.progressbar.settings.Mw4ProgressBarConfigurable"
-                id="com.codmw4.progressbar.settings.Mw4ProgressBarConfigurable"
-                displayName="COD MW4 Progress Bar"/>
+                instance="com.cr7.progressbar.settings.Cr7ProgressBarConfigurable"
+                id="com.cr7.progressbar.settings.Cr7ProgressBarConfigurable"
+                displayName="CR7 Progress Bar"/>
         <postStartupActivity
-                implementation="com.codmw4.progressbar.Mw4ProgressBarStartupActivity"/>
+                implementation="com.cr7.progressbar.Cr7ProgressBarStartupActivity"/>
         <toolWindow
-                id="COD MW4 Pet"
+                id="CR7 Pitch"
                 anchor="bottom"
-                factoryClass="com.codmw4.progressbar.pet.Mw4PetToolWindowFactory"/>
+                factoryClass="com.cr7.progressbar.pet.Cr7PetToolWindowFactory"/>
     </extensions>
 
     <applicationListeners>
         <listener
-                class="com.codmw4.progressbar.Mw4ProgressBarLafListener"
+                class="com.cr7.progressbar.Cr7ProgressBarLafListener"
                 topic="com.intellij.ide.ui.LafManagerListener"/>
     </applicationListeners>
 </idea-plugin>
